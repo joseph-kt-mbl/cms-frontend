@@ -1,0 +1,104 @@
+<form *ngIf="form" [formGroup]="form" class="publisher-edit-form">
+  <div nz-row [nzGutter]="16">
+    <!-- Contact info (left card) -->
+    <div nz-col [nzXs]="24" [nzMd]="8">
+      <nz-card nzTitle="معلومات التواصل">
+        <nz-form-item>
+          <nz-form-label>الدولة</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="country" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>سنة التأسيس</nz-form-label>
+          <nz-form-control>
+            <input nz-input type="number" formControlName="foundation_year" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>الموقع الإلكتروني</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="website" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>البريد الإلكتروني</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="contact_email" />
+          </nz-form-control>
+        </nz-form-item>
+      </nz-card>
+    </div>
+
+    <!-- Basic info (right card) -->
+    <div nz-col [nzXs]="24" [nzMd]="16">
+      <nz-card nzTitle="المعلومات الأساسية">
+        <div nz-row [nzGutter]="12">
+          <div nz-col [nzXs]="24" [nzMd]="12">
+            <nz-form-item>
+              <nz-form-label nzRequired>الاسم العربي</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="name_ar" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div nz-col [nzXs]="24" [nzMd]="12">
+            <nz-form-item>
+              <nz-form-label nzRequired>الاسم اللاتيني</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="name_en" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <nz-form-item>
+          <nz-form-label>الوصف</nz-form-label>
+          <nz-form-control>
+            <textarea nz-input rows="3" formControlName="description"></textarea>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>نوع المحتوى</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="content_type" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label>القرآن الرقمي (المعرّف)</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="slug" />
+          </nz-form-control>
+        </nz-form-item>
+      </nz-card>
+    </div>
+  </div>
+
+  <!-- Bottom section: available content types -->
+  <div class="publisher-bottom-card">
+    <nz-card nzTitle="أنواع المحتوى المتاح">
+      <div class="content-types-row">
+        <span class="hint">ضع أنواع المحتوى القرآني المتوفر عن هذا الناشر.</span>
+        <!-- Static placeholders, can be wired later -->
+        <div class="content-types-actions">
+          <button nz-button nzType="default" nzSize="small" type="button">قنوات</button>
+          <button nz-button nzType="default" nzSize="small" type="button">مصاحف صوتية</button>
+        </div>
+      </div>
+    </nz-card>
+  </div>
+
+  <div class="actions">
+    <button type="button" nz-button nzType="primary" (click)="confirmSave()">حفظ التغييرات</button>
+    <button type="button" nz-button nzType="primary" nzDanger (click)="confirmRemove()">
+      حذف الناشر
+    </button>
+    <button type="button" nz-button (click)="cancelEdit()">إلغاء</button>
+  </div>
+</form>

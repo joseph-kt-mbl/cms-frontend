@@ -83,5 +83,21 @@ export const routes: Routes = [
         (m) => m.LicenseDetailsPage
       ),
   },
+  {
+    path: 'quranic-cms/publishers/:id/details',
+    loadComponent: () =>
+      import('./features/quranic-cms/publishers/components/publisher-details/publisher-details.component').then(
+        (m) => m.PublisherDetails
+      ),
+    canActivate: [publisherHostGuard], // Restrict access for publisher hosts
+  },
+  {// see all publishers
+    path: 'quranic-cms/publishers',
+    loadComponent: () =>
+      import('./features/quranic-cms/publishers/components/publishers-list/publishers-list.component').then(
+        (m) => m.PublishersListComponent
+      ),
+    canActivate: [publisherHostGuard], // Restrict access for publisher hosts
+  },
   { path: '**', redirectTo: 'gallery' },
 ];

@@ -1,0 +1,41 @@
+<nz-card nzTitle="الناشرون">
+  <nz-table
+    class="publishers-table"
+    nzBordered
+    [nzData]="publishers()"
+    [nzLoading]="loading()"
+    nzSize="middle"
+  >
+    <thead>
+      <tr>
+        <th>المعرّف</th>
+        <th>الاسم العربي</th>
+        <th>الاسم الإنجليزي</th>
+        <th>الدولة</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (pub of publishers(); track pub.publisher_id) {
+        <tr>
+          <td>{{ pub.publisher_id }}</td>
+          <td>{{ pub.name_ar }}</td>
+          <td>{{ pub.name_en }}</td>
+          <td>{{ pub.country ?? pub.address }}</td>
+          <td>
+            <a
+              nz-button
+              nzType="primary"
+              nzSize="small"
+              [routerLink]="['/quranic-cms/publishers', pub.publisher_id, 'details']"
+              [queryParams]="{ mode: 'edit' }"
+            >
+              تحرير
+            </a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+</nz-card>
+
