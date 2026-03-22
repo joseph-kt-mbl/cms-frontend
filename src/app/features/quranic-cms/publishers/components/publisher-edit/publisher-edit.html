@@ -1,4 +1,16 @@
 <form *ngIf="form" [formGroup]="form" class="publisher-edit-form">
+  <div class="actions">
+    <button type="button" nz-button nzType="primary" (click)="confirmSave()">
+      <i class="fa-regular fa-floppy-disk"></i>
+      <span style="margin-right: 8px"> حفظ التغييرات</span>
+    </button>
+    <button type="button" nz-button nzType="text" (click)="confirmRemove()">حذف الناشر</button>
+    <button type="button" nz-button (click)="cancelEdit()">
+      <i class="fa-regular fa-calendar-xmark"></i>
+      <span style="margin-right: 8px"> إلغاء</span>
+    </button>
+  </div>
+
   <div nz-row [nzGutter]="16">
     <!-- Contact info (left card) -->
     <div nz-col [nzXs]="24" [nzMd]="8">
@@ -92,13 +104,5 @@
         </div>
       </div>
     </nz-card>
-  </div>
-
-  <div class="actions">
-    <button type="button" nz-button nzType="primary" (click)="confirmSave()">حفظ التغييرات</button>
-    <button type="button" nz-button nzType="primary" nzDanger (click)="confirmRemove()">
-      حذف الناشر
-    </button>
-    <button type="button" nz-button (click)="cancelEdit()">إلغاء</button>
   </div>
 </form>

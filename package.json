@@ -40,17 +40,22 @@
       "eslint --fix --cache --concurrency=auto",
       "prettier --write"
     ],
-    "*.{json,html,css,less,md}": ["prettier --write"]
+    "*.{json,html,css,less,md}": [
+      "prettier --write"
+    ]
   },
   "private": true,
   "dependencies": {
     "@angular/animations": "^20.3.7",
+    "@angular/cdk": "^20.2.8",
     "@angular/common": "^20.3.7",
     "@angular/compiler": "^20.3.7",
     "@angular/core": "^20.3.7",
     "@angular/forms": "^20.3.7",
+    "@angular/material": "^20.2.8",
     "@angular/platform-browser": "^20.3.7",
     "@angular/router": "^20.3.7",
+    "@ant-design/icons": "^6.1.0",
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
     "ng-zorro-antd": "^20.3.1",

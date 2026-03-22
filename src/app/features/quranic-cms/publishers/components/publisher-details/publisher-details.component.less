@@ -2,13 +2,76 @@
   padding: 12px;
 }
 
-.publisher-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 12px;
-}
-
 .publisher-grid {
   direction: rtl;
 }
+:host ::ng-deep .publisher-grid .ant-descriptions-item-content {
+  padding: 6px 12px !important;
+  font-size: 18px;
+}
 
+:host ::ng-deep #pub_head {
+  font-family: 'Amiri', serif !important;
+  font-weight: lighter;
+  letter-spacing: 0.02em;
+}
+
+:host ::ng-deep .publisher-grid .ant-descriptions-item-label {
+  font-family: 'Amiri', serif !important;
+  font-size: 16px;
+}
+:host ::ng-deep .ant-page-header-heading-title {
+  font-size: 28px;
+  color: white !important;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+:host ::ng-deep .ant-page-header-heading-title a {
+  background-color: #235ddb !important;
+  border: none;
+  width: 45px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 7px !important;
+  padding-left: 12px !important;
+}
+
+:host ::ng-deep .publisher-grid .ant-card-head {
+  background-color: #f0f0f0;
+  font-family: 'Amiri', serif !important;
+  font-size: 22px;
+}
+
+#pub_head {
+  background: linear-gradient(135deg, #155dfc 0%, #0092b8 100%) !important;
+  border-radius: 18px;
+  padding: 13px 24px 9px;
+}
+
+#edit_pub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#edit_pub button {
+  background: #4e81ee !important;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+:host ::ng-deep #center {
+  scale: 1.8;
+}
+
+app-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+:host ::ng-deep .ant-modal-confirm-btns {
+  display: flex !important;
+}

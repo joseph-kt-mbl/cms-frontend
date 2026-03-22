@@ -21,7 +21,29 @@
 .actions {
   margin-top: 16px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
+  margin-right: 12px;
+}
+.actions button {
+  cursor: pointer !important;
 }
 
+// Make modal buttons horizontal
+:host ::ng-deep .ant-modal-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-end;
+  gap: 8px;
+  direction: rtl;
+}
+
+:host ::ng-deep .ant-modal-footer button {
+  margin: 0 !important;
+  margin-inline-start: 8px;
+}
+
+.ant-modal-confirm-btns {
+  display: flex !important;
+  gap: 8px;
+}

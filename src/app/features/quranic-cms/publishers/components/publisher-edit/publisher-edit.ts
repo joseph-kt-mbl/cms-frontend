@@ -7,6 +7,8 @@ import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 import { Publisher } from '../../models/module.models';
 import { PublisherService } from '../../services/publishers.mock.service';
 
@@ -21,6 +23,7 @@ import { PublisherService } from '../../services/publishers.mock.service';
     NzCardModule,
     NzInputModule,
     NzButtonModule,
+    NzModalModule,
   ],
   templateUrl: './publisher-edit.html',
   styleUrls: ['./publisher-edit.less'],
@@ -28,6 +31,8 @@ import { PublisherService } from '../../services/publishers.mock.service';
 export class PublisherEdit {
   private readonly router = inject(Router);
   private readonly publisherService = inject(PublisherService);
+  private readonly modal = inject(NzModalService);
+  private readonly message = inject(NzMessageService);
   @Input() publisher: Publisher | null = null;
   @Output() save = new EventEmitter<any>();
   @Output() cancel = new EventEmitter<void>();
@@ -69,10 +74,14 @@ export class PublisherEdit {
   }
 
   confirmDelete() {
-    const ok = window.confirm('سيتم حذف هذا الناشر نهائياً، هل أنت متأكد؟');
-    if (ok) {
-      this.deletePublisher();
-    }
+    this.modal.confirm({
+      nzTitle: 'تأكيد الحذف',
+      nzContent: 'سيتم حذف هذا الناشر نهائياً، هل أنت متأكد؟',
+      nzCancelText: 'إلغاء',
+      nzOkText: 'حذف',
+      nzOkDanger: true,
+      nzOnOk: () => this.deletePublisher(),
+    });
   }
 
   deletePublisher() {
@@ -81,21 +90,32 @@ export class PublisherEdit {
     }
 
     this.publisherService.deletePublisher(this.publisher.publisher_id).subscribe(() => {
-      this.router.navigate(['/gallery']);
+      this.message.success('تم حذف الناشر بنجاح');
+      this.router.navigate(['/quranic-cms/publishers']);
     });
   }
   confirmSave() {
     if (!this.form.valid) return;
-    const ok = window.confirm('هل أنت متأكد أنك تريد تعديل هذا الناشر؟');
-    if (ok) {
-      this.save.emit(this.form.value); // parent handles the actual API call
-    }
+    this.modal.confirm({
+      nzTitle: 'تأكيد التعديل',
+      nzContent: 'هل أنت متأكد أنك تريد تعديل هذا الناشر؟',
+      nzCancelText: 'إلغاء',
+      nzOkText: 'تأكيد',
+      nzIconType: '',
+      nzOnOk: () => {
+        this.save.emit(this.form.value); // parent handles the actual API call
+      },
+    });
   }
   confirmRemove() {
     if (!this.form.valid) return;
-    const ok = window.confirm('هل أنت متأكد أنك تريد حذف هذا الناشر؟');
-    if (ok) {
-      this.deletePublisher();
-    }
+    this.modal.confirm({
+      nzTitle: 'تأكيد الحذف',
+      nzContent: 'هل أنت متأكد أنك تريد حذف هذا الناشر؟',
+      nzCancelText: 'إلغاء',
+      nzOkText: 'حذف',
+      nzOkDanger: true,
+      nzOnOk: () => this.deletePublisher(),
+    });
   }
 }

@@ -1,16 +1,24 @@
 import { CommonModule, isPlatformServer } from '@angular/common';
 import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzDescriptionsComponent, NzDescriptionsItemComponent } from 'ng-zorro-antd/descriptions';
 import { NzGridModule } from 'ng-zorro-antd/grid';
+import { NzMessageService } from 'ng-zorro-antd/message';
+
+import {
+  NzPageHeaderComponent,
+  NzPageHeaderExtraDirective,
+  NzPageHeaderTitleDirective,
+} from 'ng-zorro-antd/page-header';
 import { filter, map } from 'rxjs';
 import { ViewportService } from '../../../../../core/services/viewport.service';
 import { Publisher } from '../../models/module.models';
 import { PublisherService } from '../../services/publishers.mock.service';
+import IconComponent from '../icons.component';
 import { PublisherEdit } from '../publisher-edit/publisher-edit';
-
 @Component({
   selector: 'publisher-details',
   standalone: true,
@@ -22,13 +30,23 @@ import { PublisherEdit } from '../publisher-edit/publisher-edit';
     PublisherEdit,
     NzDescriptionsItemComponent,
     NzGridModule,
+    NzPageHeaderComponent,
+    NzPageHeaderExtraDirective,
+    NzPageHeaderTitleDirective,
+    MatIconModule,
+    IconComponent,
+    RouterModule,
   ],
   templateUrl: './publisher-details.component.html',
   styleUrls: ['./publisher-details.component.less'],
 })
 export class PublisherDetails implements OnInit {
+  isMobile() {
+    return this.viewportService.isMobile();
+  }
   private readonly publisherService = inject(PublisherService);
   private readonly route = inject(ActivatedRoute);
+  private readonly message = inject(NzMessageService);
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly viewportService = inject(ViewportService);
@@ -94,8 +112,14 @@ export class PublisherDetails implements OnInit {
     if (!pub) return;
 
     this.publisherService.updatePublisher(pub.publisher_id, data).subscribe(() => {
+      this.message.success('تم حفظ الناشر بنجاح');
       this.getPublisherDetails();
       this.isEditMode = false;
     });
+  }
+
+  goBack() {
+    // Navigate back to publishers list
+    window.history.back();
   }
 }

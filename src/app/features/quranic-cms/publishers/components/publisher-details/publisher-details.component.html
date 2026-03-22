@@ -8,67 +8,127 @@
   </div>
 }
 
-@if (!isEditMode && publisher(); as pub) {
-  <div class="publisher-actions">
-    <button nz-button nzType="primary" type="button" (click)="enableEdit()">تحرير</button>
-  </div>
-
-  <div class="publisher-grid">
-    <div nz-row [nzGutter]="16">
-      <div nz-col [nzXs]="24" [nzMd]="16">
-        <nz-card nzTitle="المعلومات الأساسية">
-          <nz-descriptions nzBordered nzLayout="vertical" [nzColumn]="2">
-            <nz-descriptions-item nzTitle="الاسم العربي">
-              {{ publisher()!.name_ar }}
-            </nz-descriptions-item>
-
-            <nz-descriptions-item nzTitle="الاسم الإنجليزي">
-              {{ publisher()!.name_en }}
-            </nz-descriptions-item>
-
-            <nz-descriptions-item nzTitle="الوصف" [nzSpan]="2">
-              {{ publisher()!.description || '-' }}
-            </nz-descriptions-item>
-
-            <nz-descriptions-item nzTitle="الدولة">
-              {{ publisher()!.country || '-' }}
-            </nz-descriptions-item>
-
-            <nz-descriptions-item nzTitle="العنوان">
-              {{ publisher()!.address || '-' }}
-            </nz-descriptions-item>
-          </nz-descriptions>
-        </nz-card>
+@if (publisher(); as pub) {
+  <nz-page-header id="pub_head" (nzBack)="goBack()">
+    <nz-page-header-title>
+      <a nz-button nzType="primary" nzSize="small" [routerLink]="'/quranic-cms/publishers'">
+        <app-icon name="arrow-right" style="scale: 1.35" />
+      </a>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="color: white; font-weight: 600">{{ pub.name_ar }} </span>
+        @if (!isEditMode) {
+          <span style="font-size: 14px"> معلومات تفصيلية عن {{ pub.name_ar }} </span>
+        } @else {
+          <span style="font-size: 14px"> تحرير معلومات الناشر </span>
+        }
       </div>
+    </nz-page-header-title>
+    @if (!isEditMode) {
+      <nz-page-header-extra id="edit_pub">
+        <button nz-button nzType="primary" (click)="enableEdit()">
+          <i class="fa-regular fa-pen-to-square"></i> <span style="margin-right: 8px"> تحرير</span>
+        </button>
+      </nz-page-header-extra>
+    }
+  </nz-page-header>
 
-      <div nz-col [nzXs]="24" [nzMd]="8">
-        <nz-card nzTitle="معلومات التواصل">
-          <nz-descriptions nzBordered nzLayout="vertical" [nzColumn]="1">
-            <nz-descriptions-item nzTitle="الموقع الإلكتروني">
-              {{ publisher()!.website || '-' }}
-            </nz-descriptions-item>
+  @if (!isEditMode) {
+    <div class="publisher-grid">
+      <div nz-row [nzGutter]="16">
+        <div nz-col [nzXs]="24" [nzMd]="16">
+          <nz-card [nzTitle]="infosTitle">
+            <ng-template #infosTitle>
+              <span style="display: flex; align-items: center; gap: 8px">
+                <app-icon name="building" />
+                المعلومات الأساسية
+              </span>
+            </ng-template>
+            <nz-descriptions nzBordered nzLayout="vertical" [nzColumn]="2">
+              <nz-descriptions-item nzTitle="الاسم العربي">
+                {{ publisher()!.name_ar }}
+              </nz-descriptions-item>
 
-            <nz-descriptions-item nzTitle="البريد الإلكتروني">
-              {{ publisher()!.contact_email || '-' }}
-            </nz-descriptions-item>
+              <nz-descriptions-item nzTitle="الاسم الإنجليزي">
+                {{ publisher()!.name_en }}
+              </nz-descriptions-item>
 
-            <nz-descriptions-item nzTitle="سنة التأسيس">
-              {{ publisher()!.foundation_year || '-' }}
-            </nz-descriptions-item>
-          </nz-descriptions>
-        </nz-card>
+              <nz-descriptions-item nzTitle="الوصف" [nzSpan]="2">
+                {{ publisher()!.description || '-' }}
+              </nz-descriptions-item>
+
+              <nz-descriptions-item nzTitle="العنوان">
+                {{ publisher()!.address || '-' }}
+              </nz-descriptions-item>
+            </nz-descriptions>
+          </nz-card>
+        </div>
+
+        <div nz-col [nzXs]="24" [nzMd]="8">
+          <nz-card [nzTitle]="contactTitle">
+            <ng-template #contactTitle>
+              <span style="display: flex; align-items: center; gap: 8px">
+                <app-icon name="email" />
+                معلومات التواصل
+              </span>
+            </ng-template>
+
+            <nz-descriptions nzBordered nzLayout="vertical" [nzColumn]="1">
+              <nz-descriptions-item [nzTitle]="dawla">
+                <ng-template #dawla>
+                  <span style="display: flex; align-items: center; gap: 8px">
+                    <app-icon name="location" />
+                    الدولة
+                  </span>
+                  {{ publisher()!.country || '-' }}
+                </ng-template>
+              </nz-descriptions-item>
+              <nz-descriptions-item [nzTitle]="year">
+                <ng-template #year>
+                  <span style="display: flex; align-items: center; gap: 8px">
+                    <app-icon name="calendar" />
+                    سنة التأسيس
+                  </span>
+                  عام {{ publisher()!.foundation_year || '-' }}
+                </ng-template>
+              </nz-descriptions-item>
+              <nz-descriptions-item [nzTitle]="website">
+                <ng-template #website>
+                  <span style="display: flex; align-items: center; gap: 8px">
+                    <app-icon name="website" />
+                    الموقع الإلكتروني
+                  </span>
+                  <a
+                    *ngIf="publisher()!.website"
+                    href="{{ publisher()!.website }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="color: #155dfc"
+                  >
+                    {{ publisher()!.website }}
+                    <app-icon
+                      style="transform: translateY(8px); scale: 1.4"
+                      name="external-link"
+                      color="#155DFC"
+                    />
+                  </a>
+                  <span *ngIf="!publisher()!.website">-</span>
+                </ng-template>
+              </nz-descriptions-item>
+
+              <nz-descriptions-item nzTitle="البريد الإلكتروني">
+                {{ publisher()!.contact_email || '-' }}
+              </nz-descriptions-item>
+            </nz-descriptions>
+          </nz-card>
+        </div>
       </div>
     </div>
-  </div>
-}
-
-<!-- EDIT FORM -->
-
-@if (isEditMode && publisher()) {
-  <publisher-edit
-    [publisher]="publisher()"
-    (save)="updatePublisher($event)"
-    (cancel)="cancelEdit()"
-  >
-  </publisher-edit>
+  } @else if (isEditMode) {
+    <publisher-edit
+      [publisher]="publisher()"
+      (save)="updatePublisher($event)"
+      (cancel)="cancelEdit()"
+    >
+    </publisher-edit>
+  }
 }
